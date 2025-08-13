@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Presidentes de Bolivia — Explorador interactivo</title>
+  <meta name="description" content="Explora todos los presidentes de Bolivia: búsqueda, filtros, tarjetas, tabla, línea de tiempo, exportaciones y enlaces a Wikipedia."/>
+  <meta name="theme-color" content="#10b981"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 44c2 6 10 10 17 10 11 0 19-8 21-17 3-11-3-21-12-25-6-3-12-2-17 1-3 2-6 6-7 10-3 0-5 3-5 6 0 4 3 7 7 7h3' fill='%2310b981'/%3E%3Cellipse cx='40' cy='22' rx='3' ry='4' fill='%23222'/%3E%3Ccircle cx='43' cy='25' r='1.2' fill='%23fff'/%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg:#f7fbf9; --card:#ffffff; --ink:#0f172a; --muted:#5b6474; --brand:#10b981; --border:#e6eef0; --chip:#ecfdf5;
+      --red:#ef4444; --yellow:#f59e0b; --green:#10b981; --blue:#3b82f6; --purple:#8b5cf6; --gray:#64748b;
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220; --card:#0f172a; --ink:#e5e7eb; --muted:#9aa4b2; --brand:#10b981; --border:#1f2937; --chip:#0b2b22;
+      --red:#f87171; --yellow:#fbbf24; --green:#34d399; --blue:#60a5fa; --purple:#a78bfa; --gray:#94a3b8;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";line-height:1.45}
+    .wrap{max-width:1100px;margin:auto;padding:22px}
+    header{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+    .title{display:flex;gap:12px;align-items:center}
+    .logo{width:40px;height:40px}
+    h1{margin:0;font-size:clamp(22px,4vw,34px)}
+    .badge{background:var(--chip);border:1px solid var(--border);padding:6px 12px;border-radius:999px;font-weight:600}
+    .controls{display:grid;grid-template-columns:1fr;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px}
+    @media(min-width:820px){.controls{grid-template-columns:2fr auto auto auto auto}}
+    input,select,button{border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 12px;font-size:14px}
+    [data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] button{background:#0b1726;color:var(--ink)}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap}
+    .tabs button{background:#fff}
+    .tabs .active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px}
+    .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+    .period{font-size:12px;background:#eef9f3;border:1px solid var(--border);padding:4px 8px;border-radius:999px}
+    [data-theme="dark"] .period{background:#0e2c23}
+    .muted{color:var(--muted);font-size:13px}
+    .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+    .chip{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid var(--border);background:var(--chip)}
+    .avatar{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);flex:0 0 auto;display:block}
+    .row-gap{display:flex;gap:10px;align-items:center}
+    a.btn{display:inline-flex;gap:6px;align-items:center;padding:8px 12px;border-radius:12px;border:1px solid var(--border);background:#fff;text-decoration:none;color:inherit}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+    th,td{padding:10px;border-top:1px solid var(--border);text-align:left;font-size:14px}
+    thead th{background:#eef9f3;border-top:none}
+    [data-theme="dark"] thead th{background:#082017}
+    .timeline{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+    .timeline::before{content:"";position:absolute;left:28px;top:16px;bottom:16px;width:3px;background:#d1fae5;border-radius:2px}
+    [data-theme="dark"] .timeline::before{background:#093a2e}
+    .tl-item{position:relative;padding-left:56px;margin:14px 0}
+    .dot{position:absolute;left:22px;top:4px;width:15px;height:15px;border-radius:50%}
+    footer{margin:18px 0 10px;text-align:center;font-size:12px;color:var(--muted)}
+    .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .stat{background:var(--card);border:1px solid var(--border);padding:10px 12px;border-radius:12px;font-size:13px}
+    .flag{font-size:18px}
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <header>
+      <div class="title">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 44c2 6 10 10 17 10 11 0 19-8 21-17 3-11-3-21-12-25-6-3-12-2-17 1-3 2-6 6-7 10-3 0-5 3-5 6 0 4 3 7 7 7h3" fill="var(--brand)"></path>
+          <ellipse cx="40" cy="22" rx="3" ry="4" fill="#222"></ellipse>
+          <circle cx="43" cy="25" r="1.2" fill="#fff"></circle>
+        </svg>
+        <div>
+          <h1>Presidentes de Bolivia <span class="flag" title="Bolivia">🇧🇴</span></h1>
+          <div class="muted">Explora por nombre, años, partido o notas históricas (1825–hoy).</div>
+        </div>
+      </div>
+      <div class="row-gap">
+        <span class="badge" id="rangeBadge">1825 – hoy</span>
+        <button id="themeBtn" title="Cambiar tema">🌙</button>
+      </div>
+    </header>
+
+    <section class="controls" role="region" aria-label="Controles">
+      <label style="display:flex;align-items:center;gap:8px">
+        🔎
+        <input id="q" type="search" placeholder="Buscar: Evo, Paz Estenssoro, 1952, MAS, Guerra del Chaco…" />
+      </label>
+      <label>
+        <select id="siglo">
+          <option value="todos">Todos los siglos</option>
+          <option value="19">Siglo XIX (1801–1900)</option>
+          <option value="20">Siglo XX (1901–2000)</option>
+          <option value="21">Siglo XXI (2001–2100)</option>
+        </select>
+      </label>
+      <label>
+        <select id="partidoSel">
+          <option value="todos">Todos los partidos</option>
+        </select>
+      </label>
+      <div class="tabs" role="tablist" aria-label="Vistas">
+        <button class="tab active" data-vista="cards" role="tab" aria-selected="true">Tarjetas</button>
+        <button class="tab" data-vista="table" role="tab" aria-selected="false">Tabla</button>
+        <button class="tab" data-vista="timeline" role="tab" aria-selected="false">Línea de tiempo</button>
+      </div>
+      <div class="toolbar">
+        <a href="#" id="exportCsv" class="btn">⬇️ Exportar CSV</a>
+        <a href="#" id="exportJson" class="btn">⬇️ Exportar JSON</a>
+        <a href="#" id="shareLink" class="btn">🔗 Copiar enlace</a>
+      </div>
+    </section>
+
+    <div class="stats" id="stats"></div>
+
+    <main id="view" style="margin-top:14px"></main>
+
+    <footer>
+      <div>Fuente: compendio histórico general. Verifica fechas exactas con tus fuentes preferidas. Enlaces hacia Wikipedia (ES) generados automáticamente.</div>
+      <div style="margin-top:6px">Sugerencias: añadir más notas, fotos específicas por presidente y líneas de tiempo por periodos.</div>
+    </footer>
+  </div>
+
+  <script>
+    // ======= DATOS =======
+    const PRESIDENTES = [
+      { nombre: "Simón Bolívar", inicio: "1825-08-12", fin: "1826-01-29", partido: "—", notas: "Libertador; primera Constitución" },
+      { nombre: "Antonio José de Sucre", inicio: "1826-12-29", fin: "1828-04-18", partido: "—", notas: "Gran Mariscal de Ayacucho" },
+      { nombre: "José Miguel de Velasco", inicio: "1828-08-02", fin: "1828-12-18", partido: "—", notas: "Varios mandatos" },
+      { nombre: "Andrés de Santa Cruz", inicio: "1829-05-24", fin: "1839-02-20", partido: "—", notas: "Confederación Perú-Boliviana" },
+      { nombre: "José Ballivián", inicio: "1841-09-27", fin: "1847-12-23", partido: "—", notas: "Ingavi (1841)" },
+      { nombre: "Manuel Isidoro Belzu", inicio: "1848-12-27", fin: "1855-01-15", partido: "—", notas: "Populismo belcista" },
+      { nombre: "Jorge Córdova", inicio: "1855-08-15", fin: "1857-01-09", partido: "—", notas: "" },
+      { nombre: "José María Linares", inicio: "1857-10-14", fin: "1861-01-14", partido: "—", notas: "" },
+      { nombre: "José María de Achá", inicio: "1861-05-04", fin: "1864-05-28", partido: "—", notas: "Provisional" },
+      { nombre: "Mariano Melgarejo", inicio: "1864-12-28", fin: "1871-01-15", partido: "—", notas: "Régimen autoritario" },
+      { nombre: "Agustín Morales", inicio: "1871-01-15", fin: "1872-11-27", partido: "—", notas: "" },
+      { nombre: "Tomás Frías", inicio: "1872-11-28", fin: "1873-05-09", partido: "—", notas: "También 1874–76" },
+      { nombre: "Adolfo Ballivián", inicio: "1873-05-09", fin: "1874-02-14", partido: "—", notas: "" },
+      { nombre: "Hilarión Daza", inicio: "1876-05-05", fin: "1879-12-28", partido: "—", notas: "Guerra del Pacífico" },
+      { nombre: "Narciso Campero", inicio: "1880-01-19", fin: "1884-09-04", partido: "Conservador", notas: "" },
+      { nombre: "Gregorio Pacheco", inicio: "1884-09-04", fin: "1888-08-15", partido: "Conservador", notas: "" },
+      { nombre: "Aniceto Arce", inicio: "1888-08-15", fin: "1892-08-12", partido: "Conservador", notas: "Ferrocarriles" },
+      { nombre: "Mariano Baptista", inicio: "1892-08-12", fin: "1896-08-19", partido: "Conservador", notas: "" },
+      { nombre: "Severo Fernández Alonso", inicio: "1896-08-19", fin: "1899-04-12", partido: "Conservador", notas: "Guerra Federal" },
+      { nombre: "José Manuel Pando", inicio: "1899-10-25", fin: "1904-08-14", partido: "Liberal", notas: "" },
+      { nombre: "Ismael Montes", inicio: "1904-08-14", fin: "1909-08-12", partido: "Liberal", notas: "También 1913–17" },
+      { nombre: "Eliodoro Villazón", inicio: "1909-08-12", fin: "1913-08-14", partido: "Liberal", notas: "" },
+      { nombre: "Ismael Montes", inicio: "1913-08-14", fin: "1917-08-15", partido: "Liberal", notas: "Segundo mandato" },
+      { nombre: "José Gutiérrez Guerra", inicio: "1917-08-15", fin: "1920-07-12", partido: "Liberal", notas: "Golpe de 1920" },
+      { nombre: "Bautista Saavedra", inicio: "1921-01-28", fin: "1925-08-03", partido: "Republicano", notas: "" },
+      { nombre: "Hernando Siles Reyes", inicio: "1926-01-10", fin: "1930-05-28", partido: "Republicano", notas: "" },
+      { nombre: "Carlos Blanco Galindo", inicio: "1930-06-28", fin: "1931-03-05", partido: "Junta", notas: "Provisional" },
+      { nombre: "Daniel Salamanca", inicio: "1931-03-05", fin: "1934-11-27", partido: "Republicano Genuino", notas: "Guerra del Chaco" },
+      { nombre: "José Luis Tejada Sorzano", inicio: "1934-12-01", fin: "1936-05-17", partido: "Liberal", notas: "" },
+      { nombre: "David Toro", inicio: "1936-05-22", fin: "1937-07-13", partido: "Militar", notas: "Socialismo militar" },
+      { nombre: "Germán Busch", inicio: "1937-07-13", fin: "1939-08-23", partido: "Militar", notas: "Constitución 1938" },
+      { nombre: "Carlos Quintanilla", inicio: "1939-08-23", fin: "1940-04-15", partido: "Militar", notas: "Provisional" },
+      { nombre: "Enrique Peñaranda", inicio: "1940-04-15", fin: "1943-12-20", partido: "Concordancia", notas: "" },
+      { nombre: "Gualberto Villarroel", inicio: "1943-12-20", fin: "1946-07-21", partido: "Militar", notas: "" },
+      { nombre: "Tomás Monje", inicio: "1946-08-17", fin: "1947-03-10", partido: "Provisional", notas: "" },
+      { nombre: "Enrique Hertzog", inicio: "1947-03-10", fin: "1949-10-22", partido: "PUA", notas: "" },
+      { nombre: "Mamerto Urriolagoitía", inicio: "1949-10-22", fin: "1951-05-16", partido: "PUA", notas: "Mamertazo" },
+      { nombre: "Hugo Ballivián", inicio: "1951-05-16", fin: "1952-04-11", partido: "Militar", notas: "De facto" },
+      { nombre: "Víctor Paz Estenssoro", inicio: "1952-04-16", fin: "1956-08-06", partido: "MNR", notas: "Líder 1952; luego 1960–64, 1985–89" },
+      { nombre: "Hernán Siles Zuazo", inicio: "1956-08-06", fin: "1960-08-06", partido: "MNR", notas: "Luego 1982–85" },
+      { nombre: "Víctor Paz Estenssoro", inicio: "1960-08-06", fin: "1964-11-04", partido: "MNR", notas: "" },
+      { nombre: "René Barrientos", inicio: "1964-11-04", fin: "1969-04-27", partido: "Militar", notas: "Copr.; muere 1969" },
+      { nombre: "Luis Adolfo Siles Salinas", inicio: "1969-04-27", fin: "1969-09-26", partido: "—", notas: "" },
+      { nombre: "Alfredo Ovando Candia", inicio: "1969-09-26", fin: "1970-10-07", partido: "Militar", notas: "" },
+      { nombre: "Juan José Torres", inicio: "1970-10-07", fin: "1971-08-21", partido: "Militar", notas: "" },
+      { nombre: "Hugo Banzer Suárez", inicio: "1971-08-21", fin: "1978-07-21", partido: "Militar", notas: "Dictadura; luego 1997–2001 (electo)" },
+      { nombre: "David Padilla", inicio: "1978-11-24", fin: "1979-08-08", partido: "Militar", notas: "Transición" },
+      { nombre: "Wálter Guevara", inicio: "1979-08-08", fin: "1979-11-01", partido: "UDN", notas: "Interino" },
+      { nombre: "Lidia Gueiler", inicio: "1979-11-16", fin: "1980-07-17", partido: "PRIN", notas: "Primera presidenta" },
+      { nombre: "Luis García Meza", inicio: "1980-07-17", fin: "1981-08-04", partido: "Militar", notas: "Dictadura" },
+      { nombre: "Celso Torrelio", inicio: "1981-08-04", fin: "1982-07-19", partido: "Militar", notas: "" },
+      { nombre: "Guido Vildoso", inicio: "1982-07-19", fin: "1982-10-10", partido: "Militar", notas: "Retorno a la democracia" },
+      { nombre: "Hernán Siles Zuazo", inicio: "1982-10-10", fin: "1985-08-06", partido: "UDP", notas: "Crisis, hiperinflación" },
+      { nombre: "Víctor Paz Estenssoro", inicio: "1985-08-06", fin: "1989-08-06", partido: "MNR", notas: "D.S. 21060" },
+      { nombre: "Jaime Paz Zamora", inicio: "1989-08-06", fin: "1993-08-06", partido: "MIR", notas: "Pacto patriótico" },
+      { nombre: "Gonzalo Sánchez de Lozada", inicio: "1993-08-06", fin: "1997-08-06", partido: "MNR", notas: "Luego 2002–2003" },
+      { nombre: "Hugo Banzer Suárez", inicio: "1997-08-06", fin: "2001-08-07", partido: "ADN", notas: "Renuncia por salud" },
+      { nombre: "Jorge Quiroga", inicio: "2001-08-07", fin: "2002-08-06", partido: "ADN", notas: "Vicepresidente asume" },
+      { nombre: "Gonzalo Sánchez de Lozada", inicio: "2002-08-06", fin: "2003-10-17", partido: "MNR", notas: "Octubre negro" },
+      { nombre: "Carlos Mesa", inicio: "2003-10-17", fin: "2005-06-09", partido: "—", notas: "Crisis del gas" },
+      { nombre: "Eduardo Rodríguez Veltzé", inicio: "2005-06-09", fin: "2006-01-22", partido: "—", notas: "Transición" },
+      { nombre: "Evo Morales", inicio: "2006-01-22", fin: "2019-11-10", partido: "MAS", notas: "Nueva CPE 2009; reelecciones" },
+      { nombre: "Jeanine Áñez", inicio: "2019-11-12", fin: "2020-11-08", partido: "—", notas: "Transitorio" },
+      { nombre: "Luis Arce", inicio: "2020-11-08", fin: "—", partido: "MAS", notas: "Mandato en curso" }
+    ];
+
+    // ======= UTIL =======
+    const parseYear = iso => (iso && iso !== "—" ? Number(iso.slice(0,4)) : new Date().getFullYear());
+    const rangoAnios = p => `${parseYear(p.inicio)}${p.fin && p.fin!=="—" ? "–"+parseYear(p.fin) : "–presente"}`;
+    const partyColors = {
+      "—":"var(--gray)","Junta":"var(--gray)","Provisional":"var(--gray)","UDN":"var(--blue)","PRIN":"var(--purple)",
+      "Conservador":"var(--yellow)","Liberal":"var(--blue)","Republicano":"var(--purple)","Republicano Genuino":"var(--purple)",
+      "PUA":"var(--yellow)","Militar":"var(--red)","Concordancia":"var(--yellow)","MIR":"var(--purple)","MNR":"var(--green)","ADN":"var(--blue)","MAS":"var(--green)"
+    };
+    const unique = arr => [...new Set(arr)];
+    const initials = name => name.split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0].toUpperCase()).join("");
+    // Simple hash to color index
+    function hashInt(str){let h=0; for(let i=0;i<str.length;i++){h=(h<<5)-h+str.charCodeAt(i); h|=0;} return Math.abs(h);}
+    function avatarSVG(name){
+      const hues=[150,200,260,20,330,100,180,280,45,210];
+      const hue=hues[hashInt(name)%hues.length];
+      const bg=`hsl(${hue} 70% 92%)`; const bd=`hsl(${hue} 30% 75%)`; const ink=`hsl(${hue} 35% 25%)`;
+      const txt=initials(name);
+      return `data:image/svg+xml;utf8,${encodeURIComponent(
+        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
+          <rect width='100%' height='100%' rx='12' fill='${bg}' stroke='${bd}'/>
+          <text x='50%' y='54%' text-anchor='middle' font-size='28' font-family='system-ui, Segoe UI, Roboto' fill='${ink}' font-weight='700'>${txt}</text>
+        </svg>`
+      )}`;
+    }
+    function wikiLink(name){
+      const base="https://es.wikipedia.org/wiki/";
+      return base + encodeURIComponent(name.trim().replaceAll(" ","_"));
+    }
+
+    // ======= ESTADO/UI =======
+    const $q = document.getElementById('q');
+    const $siglo = document.getElementById('siglo');
+    const $partidoSel = document.getElementById('partidoSel');
+    const $view = document.getElementById('view');
+    const $tabs = [...document.querySelectorAll('.tab')];
+    const $stats = document.getElementById('stats');
+    const $rangeBadge = document.getElementById('rangeBadge');
+    const $themeBtn = document.getElementById('themeBtn');
+    const $exportCsv = document.getElementById('exportCsv');
+    const $exportJson = document.getElementById('exportJson');
+    const $shareLink = document.getElementById('shareLink');
+
+    // Tema inicial
+    (function initTheme(){
+      const saved = localStorage.getItem('theme');
+      if(saved){ document.documentElement.setAttribute('data-theme', saved); $themeBtn.textContent = saved==='dark'?'🌞':'🌙'; }
+    })();
+    $themeBtn.addEventListener('click', ()=>{
+      const cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+      const next = cur==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      $themeBtn.textContent = next==='dark'?'🌞':'🌙';
+    });
+
+    // Popular selector de partidos
+    (function fillParties(){
+      const partidos = unique(PRESIDENTES.map(p=>p.partido)).sort();
+      for(const par of partidos){
+        const opt=document.createElement('option'); opt.value=par; opt.textContent=par; $partidoSel.appendChild(opt);
+      }
+    })();
+
+    // Leer estado desde URL
+    (function readURL(){
+      const p=new URLSearchParams(location.search);
+      if(p.get('q')) $q.value=p.get('q');
+      if(p.get('siglo')) $siglo.value=p.get('siglo');
+      if(p.get('partido')) $partidoSel.value=p.get('partido');
+      if(p.get('vista')){
+        $tabs.forEach(b=>{ b.classList.toggle('active', b.dataset.vista===p.get('vista')); });
+        vista = p.get('vista');
+      }
+    })();
+
+    let vista = document.querySelector('.tab.active')?.dataset.vista || 'cards';
+
+    function filtroActual(){
+      const term = ($q.value || "").toLowerCase();
+      const siglo = $siglo.value;
+      const partido = $partidoSel.value;
+      const out = PRESIDENTES
+        .filter(p=>{
+          const y1 = parseYear(p.inicio);
+          const century = Math.floor((y1 - 1)/100) + 1; // 19 = 1801-1900
+          const matchSiglo = siglo==="todos" || String(century)===siglo;
+          const matchPartido = partido==="todos" || p.partido===partido;
+          const texto = [p.nombre,p.partido,p.notas,rangoAnios(p)].join(" ").toLowerCase();
+          return matchSiglo && matchPartido && texto.includes(term);
+        })
+        .sort((a,b)=> parseYear(a.inicio) - parseYear(b.inicio));
+      return out;
+    }
+
+    function pintarPartido(par){
+      const c = partyColors[par] || 'var(--gray)';
+      return `<span class="chip" style="border-color:${c};background:transparent;color:${c}">● ${par}</span>`;
+    }
+
+    function renderStats(data){
+      if(!data.length){ $stats.innerHTML = `<div class="stat">Sin resultados</div>`; return; }
+      const first = parseYear(data[0].inicio);
+      const last = data[data.length-1].fin==="—" ? new Date().getFullYear() : parseYear(data[data.length-1].fin);
+      const partidos = unique(data.map(d=>d.partido)).length;
+      $stats.innerHTML = `
+        <div class="stat">Resultados: <b>${data.length}</b></div>
+        <div class="stat">Rango visible: <b>${first}–${last}</b></div>
+        <div class="stat">Partidos presentes: <b>${partidos}</b></div>
+      `;
+      $rangeBadge.textContent = `${first} – ${last}`;
+    }
+
+    function render(data){
+      renderStats(data);
+      if(vista==='cards'){
+        $view.innerHTML = `<section class="grid">
+          ${data.map(p=>{
+            const color = partyColors[p.partido] || 'var(--gray)';
+            return `
+            <article class="card">
+              <div class="row">
+                <div class="row-gap">
+                  <img class="avatar" alt="${p.nombre}" src="${avatarSVG(p.nombre)}"/>
+                  <div>
+                    <h3 style="margin:0 0 2px 0;font-size:18px">${p.nombre}</h3>
+                    <div class="muted">Partido: <b style="color:${color}">${p.partido}</b></div>
+                  </div>
+                </div>
+                <span class="period">${rangoAnios(p)}</span>
+              </div>
+              ${p.notas? `<div class="muted" style="margin-top:8px">🛈 ${p.notas}</div>` : ``}
+              <div class="chips">
+                ${p.partido ? pintarPartido(p.partido) : ""}
+                <a class="chip" href="${wikiLink(p.nombre)}" target="_blank" rel="noopener">📚 Wikipedia</a>
+                <a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(p.nombre+' Bolivia presidente')}" target="_blank" rel="noopener">🔎 Buscar</a>
+              </div>
+            </article>`;
+          }).join("")}
+        </section>`;
+      }
+      if(vista==='table'){
+        $view.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Nombre</th><th>Periodo</th><th>Partido</th><th>Notas</th><th>Enlaces</th></tr></thead>
+              <tbody>
+                ${data.map((p,i)=>{
+                  const color = partyColors[p.partido] || 'var(--gray)';
+                  return `
+                  <tr>
+                    <td>${i+1}</td>
+                    <td style="font-weight:600">${p.nombre}</td>
+                    <td>${rangoAnios(p)}</td>
+                    <td style="color:${color};font-weight:600">${p.partido}</td>
+                    <td>${p.notas||""}</td>
+                    <td><a href="${wikiLink(p.nombre)}" target="_blank" rel="noopener">Wikipedia</a></td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>`;
+      }
+      if(vista==='timeline'){
+        $view.innerHTML = `
+          <section class="timeline">
+            ${data.map(p=>{
+              const color = partyColors[p.partido] || 'var(--gray)';
+              return `
+              <div class="tl-item">
+                <span class="dot" style="background:${color}"></span>
+                <div class="muted" style="margin-bottom:2px">${rangoAnios(p)}</div>
+                <div style="font-weight:700">${p.nombre}</div>
+                <div class="muted">Partido: <b style="color:${color}">${p.partido}</b></div>
+                ${p.notas? `<div class="muted">${p.notas}</div>`:``}
+              </div>`;
+            }).join("")}
+          </section>`;
+      }
+    }
+
+    function updateURL(){
+      const p = new URLSearchParams();
+      if($q.value) p.set('q',$q.value);
+      if($siglo.value!=='todos') p.set('siglo',$siglo.value);
+      if($partidoSel.value!=='todos') p.set('partido',$partidoSel.value);
+      if(vista!=='cards') p.set('vista',vista);
+      history.replaceState(null,"",`?${p.toString()}`);
+    }
+
+    function filtrar(){
+      const data=filtroActual();
+      render(data);
+      updateURL();
+    }
+
+    // Exportaciones
+    function download(filename, text){
+      const blob = new Blob([text], {type: 'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a);
+      a.click(); setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 0);
+    }
+    function toCSV(data){
+      const headers=['nombre','inicio','fin','partido','notas'];
+      const esc = v => `"${String(v??'').replace(/"/g,'""')}"`;
+      const rows = data.map(o => headers.map(h=>esc(o[h])).join(','));
+      return headers.join(',') + "\n" + rows.join("\n");
+    }
+    document.getElementById('exportCsv').addEventListener('click', (e)=>{ e.preventDefault(); download('presidentes_bolivia.csv', toCSV(filtroActual())); });
+    document.getElementById('exportJson').addEventListener('click', (e)=>{ e.preventDefault(); download('presidentes_bolivia.json', JSON.stringify(filtroActual(), null, 2)); });
+
+    // Compartir enlace
+    document.getElementById('shareLink').addEventListener('click', async (e)=>{
+      e.preventDefault();
+      const url = location.href;
+      try{
+        await navigator.clipboard.writeText(url);
+        alert("🔗 Enlace copiado:\n" + url);
+      }catch{
+        prompt("Copia este enlace:", url);
+      }
+    });
+
+    // Eventos
+    $q.addEventListener('input', filtrar);
+    $siglo.addEventListener('change', filtrar);
+    $partidoSel.addEventListener('change', filtrar);
+    $tabs.forEach(b=>{
+      b.addEventListener('click', ()=>{
+        $tabs.forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        $tabs.forEach(x=>x.setAttribute('aria-selected','false'));
+        b.setAttribute('aria-selected','true');
+        vista = b.dataset.vista;
+        filtrar();
+      });
+    });
+
+    // Primera render
+    const dataInicial = filtroActual();
+    render(dataInicial);
+  </script>
+</body>
+</html>
